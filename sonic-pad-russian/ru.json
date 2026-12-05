@@ -228,7 +228,7 @@
     "layerCount": "Количество слоёв",
     "pause": "Пауза",
     "restore": "Продолжить",
-    "cancel": "Остановить",
+    "cancel": "",
     "configure": "Настройки",
     "areCancelPrint": "Остановить печать?",
     "arePausePrint": "Приостановить печать?",

@@ -32,7 +32,7 @@ for path in ['usr/share/fluidd/index.html','usr/share/fluidd/sw.js','usr/share/f
 live_web=json.loads((SOURCE/'expected-fluidd-live-hashes.json').read_text())
 for path,digest in live_web.items():assert sha(payload[path])==digest,path
 files=[]
-legacy={'usr/share/fluidd/index.html':['3d453ca3cf27c7a7e333bf13a515f423cd5aa57c215857e7e30ea2cec81aceeb'],'usr/share/fluidd/sw.js':['f576fbb132d22f35036164c0ce913280b6465ecf54c2ec8f6e0d64cb6d271a7f']}
+legacy={'usr/share/fluidd-pad/js/locale-ru-js.8485e6cf.js':['6acd6c3ad6db41303eda5f20e64a20f30a150384b79d2d90565ea2eb421b0cd8'],'usr/share/fluidd/index.html':['3d453ca3cf27c7a7e333bf13a515f423cd5aa57c215857e7e30ea2cec81aceeb'],'usr/share/fluidd/sw.js':['f576fbb132d22f35036164c0ce913280b6465ecf54c2ec8f6e0d64cb6d271a7f']}
 for path,data in sorted(payload.items()):
  item={'path':path,'sha256':sha(data)}
  item['accepted_before']=None if '/css/' in path else [sha(read('ui' if 'fluidd-pad/' in path else 'web/stock',path))]+legacy.get(path,[])

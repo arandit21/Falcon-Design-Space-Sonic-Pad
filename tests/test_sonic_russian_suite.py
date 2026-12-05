@@ -7,6 +7,9 @@ spec=importlib.util.spec_from_file_location('sonic_ru_installer',ROOT/'sonic-pad
 INPUTS=Path(os.environ.get('SONIC_RU_BUILD_INPUTS',str(ROOT/'inputs')))
 PACKAGE=ROOT/'dist/sonic_pad_russian/Sonic_Pad_Russian_54.20_1.1.0'
 manifest=json.loads((PACKAGE/'manifest.json').read_text(encoding='utf8'))
+locale_item=next(item for item in manifest['files'] if item['path']=='usr/share/fluidd-pad/js/locale-ru-js.8485e6cf.js')
+assert '6acd6c3ad6db41303eda5f20e64a20f30a150384b79d2d90565ea2eb421b0cd8' in locale_item['accepted_before']
+print('PASS: upgrade from the previous Russian touchscreen locale is allowed')
 testroot=ROOT/'tests/test_runs';testroot.mkdir(exist_ok=True)
 def fixture(base):
  target=base/'device';target.mkdir()
